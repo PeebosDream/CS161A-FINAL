@@ -6,7 +6,7 @@
 
 // ------------- ZYBOOKS SCORES -------------
 // Chapter ✅: 1-9
-// Participation ✅: 
+// Participation ✅:
 // Challenge ✅:
 // Labs ✅: 100 %
 
@@ -41,30 +41,33 @@ int main(int argc, char *argv[])
 
     getInput(mileGoal);
 
-  if (mileGoal <= 0) {
-    cout << "No miles were tracked this week." << endl;
-} else {
-    aggregate = calcTotal();
-    cout << "You rode " << aggregate << " miles this week." << endl;
+    if (mileGoal <= 0)
+    {
+        cout << "No miles were tracked this week." << endl;
+    }
+    else
+    {
+        aggregate = calcTotal();
+        cout << "You rode " << aggregate << " miles this week." << endl;
 
-    if (aggregate == mileGoal)
-    {
-        cout << "Good job! You met your goal!" << endl;
+        if (aggregate == mileGoal)
+        {
+            cout << "Good job! You met your goal!" << endl;
+        }
+        else if (aggregate < mileGoal)
+        {
+            remainder = mileGoal - aggregate;
+            cout << "Uh oh! You missed your goal by " << remainder << " miles!";
+            cout << endl;
+        }
+        else
+        {
+            remainder = aggregate - mileGoal;
+            cout << "Great job! You exceeded your goal by " << remainder << " miles.";
+            cout << endl;
+        }
     }
-    else if (aggregate < mileGoal) 
-    {
-        remainder = mileGoal - aggregate;
-        cout << "Uh oh! You missed your goal by " << remainder << " miles!";
-        cout << endl;
-    }
-    else 
-    {
-        remainder = aggregate - mileGoal;
-        cout << "Great job! You exceeded your goal by " << remainder << " miles.";
-        cout << endl;
-    }
-}
-    
+
     return 0;
 }
 
